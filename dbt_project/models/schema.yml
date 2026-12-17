@@ -1,0 +1,89 @@
+version: 2
+
+sources:
+  - name: raw_finops
+    schema: raw
+    tables:
+      - name: focus_billing
+        description: "Unified FOCUS 1.0 normalized cloud billing table across AWS and Azure"
+      - name: app_telemetry
+        description: "Daily Active Users (Premium vs Standard), API calls, and deployment markers"
+
+models:
+  - name: stg_focus_billing
+    description: "Cleaned FOCUS 1.0 billing lines with extracted JSON tag dimensions"
+    columns:
+      - name: provider_name
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["AWS", "Azure", "GCP"]
+      - name: service_category
+        tests:
+          - not_null
+      - name: effective_cost
+        tests:
+          - not_null
+
+  - name: stg_app_telemetry
+    description: "Daily SaaS application telemetry and deployment annotations"
+    columns:
+      - name: usage_date
+        tests:
+          - not_null
+          - unique
+      - name: premium_dau
+        tests:
+          - not_null
+      - name: standard_dau
+        tests:
+          - not_null
+
+  - name: fct_daily_cloud_spend
+    description: "Unified daily billing aggregated by Day, Account, Provider, ServiceCategory, and Business Unit"
+    columns:
+      - name: usage_date
+        tests:
+          - not_null
+      - name: effective_cost
+        tests:
+          - not_null
+
+  - name: fct_unit_economics
+    description: "Daily unit economics joining FOCUS infrastructure spend with DAU and API telemetry"
+    columns:
+      - name: usage_date
+        tests:
+          - not_null
+          - unique
+      - name: cost_per_premium_user
+        tests:
+          - not_null
+      - name: cost_per_standard_user
+        tests:
+          - not_null
+
+  - name: mart_sankey_allocation
+    description: "Multi-stage Sankey flow from Provider -> ServiceCategory -> BusinessUnit -> CustomerTier"
+    columns:
+      - name: source_node
+        tests:
+          - not_null
+      - name: target_node
+        tests:
+          - not_null
+      - name: flow_value
+        tests:
+          - not_null
+
+  - name: mart_waterfall_drivers
+    description: "Period-over-period cost bridge decomposing baseline spend to current period"
+    columns:
+      - name: step_order
+        tests:
+          - not_null
+          - unique
+      - name: driver_label
+        tests:
+          - not_null

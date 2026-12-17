@@ -1,0 +1,24 @@
+# Python environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# Database files
+*.duckdb
+*.db
+
+# Raw datasets
+data/raw/*
+
+
+# IDE files
+.vscode/

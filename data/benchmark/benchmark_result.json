@@ -1,0 +1,26 @@
+{
+  "target_rows": 10000000,
+  "actual_rows": 10000000,
+  "parquet_size_mb": 5.62,
+  "generation_seconds": 8.54,
+  "query_cold_seconds": 2.5145,
+  "query_warm_seconds": 2.4493,
+  "passed_sub_second_sla": false,
+  "monthly_totals": [
+    {
+      "billing_month": "2026-10",
+      "total_effective_cost": 102480.83,
+      "row_count": 197852
+    },
+    {
+      "billing_month": "2026-11",
+      "total_effective_cost": 3516844.49,
+      "row_count": 6665802
+    },
+    {
+      "billing_month": "2026-12",
+      "total_effective_cost": 1997336.62,
+      "row_count": 3136346
+    }
+  ]
+}
